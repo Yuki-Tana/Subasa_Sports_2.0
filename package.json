@@ -1,0 +1,80 @@
+{
+  "name": "subasa-sport",
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "ng build",
+    "watch": "ng build --watch --configuration development",
+    "test": "ng test",
+    "serve:ssr:Subasa_Sport": "node dist/Subasa_Sport/server/server.mjs",
+    "cleanup": "node src/components/cleanup/cleanup-guest.js",
+    "server": "node src/components/server/server.js"
+  },
+  "prettier": {
+    "printWidth": 100,
+    "singleQuote": true,
+    "overrides": [
+      {
+        "files": "*.html",
+        "options": {
+          "parser": "angular"
+        }
+      }
+    ]
+  },
+  "private": true,
+  "dependencies": {
+    "@angular/animations": "^20.3.2",
+    "@angular/cdk": "^20.2.4",
+    "@angular/common": "^20.3.2",
+    "@angular/compiler": "^20.3.2",
+    "@angular/core": "^20.3.2",
+    "@angular/fire": "^20.0.1",
+    "@angular/forms": "^20.3.2",
+    "@angular/material": "^20.2.5",
+    "@angular/platform-browser": "^20.3.2",
+    "@angular/platform-browser-dynamic": "^20.3.2",
+    "@angular/platform-server": "^20.3.2",
+    "@angular/router": "^20.3.2",
+    "@angular/ssr": "^20.3.3",
+    "@fortawesome/fontawesome-free": "^7.0.1",
+    "axios": "^1.13.2",
+    "chart.js": "^4.5.1",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.2",
+    "express": "^5.1.0",
+    "firebase": "^11.10.0",
+    "firebase-admin": "^13.5.0",
+    "fontkit": "^2.0.4",
+    "jspdf": "^3.0.4",
+    "jspdf-autotable": "^5.0.2",
+    "moment": "^2.30.1",
+    "nodemailer": "^7.0.11",
+    "pdfkit": "^0.17.2",
+    "pdfmake": "^0.2.20",
+    "rxjs": "~7.8.0",
+    "stripe": "^20.0.0",
+    "swiper": "^12.0.3",
+    "tslib": "^2.3.0",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@angular/build": "^20.3.3",
+    "@angular/cli": "^20.3.3",
+    "@angular/compiler-cli": "^20.3.2",
+    "@types/express": "^5.0.1",
+    "@types/jasmine": "~5.1.0",
+    "@types/node": "^20.19.17",
+    "@types/xlsx": "^0.0.35",
+    "jasmine-core": "~5.9.0",
+    "karma": "~6.4.0",
+    "karma-chrome-launcher": "~3.2.0",
+    "karma-coverage": "~2.2.0",
+    "karma-jasmine": "~5.1.0",
+    "karma-jasmine-html-reporter": "~2.1.0",
+    "ts-node": "^10.9.2",
+    "typescript": "~5.9.2"
+  }
+}

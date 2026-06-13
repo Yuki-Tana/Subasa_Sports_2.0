@@ -1,0 +1,119 @@
+<div class="modal-overlay" (click)="onClose()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+
+    <div class="modal-header">
+      <h3>Thông tin thanh toán</h3>
+      <button class="close-button" (click)="onClose()">×</button>
+    </div>
+
+    <div class="checkout-body">
+
+      <!-- ====================== DANH SÁCH SẢN PHẨM ====================== -->
+      <div class="product-list">
+        <h4>Sản phẩm trong giỏ</h4>
+
+        <div class="items-container">
+          <div *ngFor="let item of displayItems" class="product-item">
+
+            <div class="item-checker">
+              <input type="checkbox" [(ngModel)]="item.isSelected" (ngModelChange)="updateSelectedTotal()">
+            </div>
+
+            <div class="item-image">
+              <img [src]="item.product.imageUrl" [alt]="item.product.productName">
+              <span class="item-quantity">{{ item.quantity }}</span>
+            </div>
+
+            <div class="item-details">
+              <p class="item-name">{{ item.product.productName }}</p>
+              <p class="item-size" *ngIf="item.selectedSize">Size: {{ item.selectedSize }}</p>
+
+              <div class="quantity-controls">
+                <button (mousedown)="startChangingQuantity(item, -1)" (mouseup)="stopChangingQuantity()"
+                  (mouseleave)="stopChangingQuantity()" class="btn-qty" [disabled]="item.quantity <= 1">−</button>
+
+                <input type="number" class="qty-input" [value]="item.quantity"
+                  (change)="onManualQuantityChange($event, item)" min="1" [max]="getMaxStock(item)">
+                <span>{{ item.quantity }}</span>
+
+                <button (mousedown)="startChangingQuantity(item, 1)" (mouseup)="stopChangingQuantity()"
+                  (mouseleave)="stopChangingQuantity()" class="btn-qty"
+                  [disabled]="item.quantity >= getMaxStock(item)">+</button>
+              </div>
+            </div>
+
+            <div class="item-price-section">
+              <p class="item-price">{{ (item.product.salePrice * item.quantity) | number:'1.0-0' }} ₫</p>
+              <button class="btn-remove-modal" (click)="cartService.removeFromCart(item.uniqueId)">Xóa</button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+      <div class="customer-info">
+        <h4>Thông tin khách hàng</h4>
+        <div class="input-group">
+          <label>Tên:</label>
+          <input type="text" [(ngModel)]="customerName" placeholder="Họ tên">
+        </div>
+        <div class="input-group">
+          <label>SĐT:</label>
+          <input type="text" [(ngModel)]="customerPhone" placeholder="Số điện thoại">
+        </div>
+        <div class="input-group">
+          <label>Địa chỉ:</label>
+          <input type="text" [(ngModel)]="customerAddress" placeholder="Địa chỉ">
+        </div>
+      </div>
+
+      <!-- ====================== THANH TOÁN ====================== -->
+      <div class="payment-summary">
+
+        <h4>Phương thức thanh toán</h4>
+
+        <div class="payment-options">
+          <label class="payment-option">
+            <input type="radio" name="payment" value="cod" [(ngModel)]="selectedPaymentMethod">
+            Thanh toán khi nhận hàng (COD)
+          </label>
+
+          <label class="payment-option">
+            <input type="radio" name="payment" value="momo" [(ngModel)]="selectedPaymentMethod">
+            Thanh toán MOMO
+          </label>
+
+          <label class="payment-option">
+            <input type="radio" name="payment" value="vnpay" [(ngModel)]="selectedPaymentMethod">
+            Thanh toán VNPAY
+          </label>
+
+          <label class="payment-option">
+            <input type="radio" name="payment" value="stripe" [(ngModel)]="selectedPaymentMethod">
+            Thanh toán bằng thẻ VISA / MasterCard
+          </label>
+        </div>
+
+        <div class="summary-details">
+          <div class="summary-row">
+            <span>Tạm tính</span>
+            <span>{{ totalSelectedPrice | number:'1.0-0' }} ₫</span>
+          </div>
+
+          <div class="summary-row">
+            <span>Phí vận chuyển</span>
+            <span>Miễn phí</span>
+          </div>
+
+          <div class="summary-row total">
+            <span>Tổng cộng</span>
+            <span class="total-price">{{ totalSelectedPrice | number:'1.0-0' }} ₫</span>
+          </div>
+        </div>
+
+        <button class="checkout-button" (click)="handleCheckout()">Thanh Toán</button>
+
+
+      </div>
+    </div>
+  </div>
+</div>

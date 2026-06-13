@@ -1,0 +1,72 @@
+/* --- CẤU TRÚC --- */
+.bodywrap { font-family: 'Roboto', sans-serif; padding: 0 40px 60px 40px; background-color: #f8f9fa; }
+.banner { width: 100%; margin-bottom: 30px; border-radius: 0 0 12px 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+.banner img { width: 100%; display: block; }
+.container { display: flex; gap: 30px; margin-top: 30px; align-items: flex-start; }
+
+/* --- SIDEBAR FILTER --- */
+.sidebar-filter { 
+  width: 260px; flex-shrink: 0; background: #fff; padding: 25px; 
+  border-radius: 12px; position: sticky; top: 20px; 
+  box-shadow: 0 2px 15px rgba(0,0,0,0.03); 
+  max-height: calc(100vh - 40px); overflow-y: auto; /* Cho phép cuộn sidebar */
+}
+.sidebar-filter::-webkit-scrollbar { width: 5px; }
+.sidebar-filter::-webkit-scrollbar-thumb { background: #ccc; border-radius: 4px; }
+
+.filter-group { margin-bottom: 25px; border-bottom: 1px solid #f0f0f0; padding-bottom: 20px; }
+.filter-group h3 { font-size: 16px; font-weight: 700; text-transform: uppercase; margin-bottom: 15px; }
+
+/* Scroll cho danh sách checkbox nếu dài quá */
+.filter-group ul { list-style: none; padding: 0; max-height: 200px; overflow-y: auto; }
+.filter-group ul::-webkit-scrollbar { width: 5px; }
+.filter-group ul::-webkit-scrollbar-thumb { background: #ddd; border-radius: 4px; }
+
+.filter-group li { margin-bottom: 10px; }
+.filter-group label { font-size: 14px; cursor: pointer; display: flex; align-items: center; }
+.filter-group input { width: 18px; height: 18px; margin-right: 10px; accent-color: #d0021b; }
+
+/* NÚT LỌC */
+.filter-actions { margin-bottom: 20px; }
+.btn-filter-apply { width: 100%; padding: 12px; background-color: #000; color: #fff; border: none; font-weight: 700; text-transform: uppercase; border-radius: 4px; cursor: pointer; transition: 0.3s; }
+.btn-filter-apply:hover { background-color: #d0021b; }
+
+/* --- MAIN CONTENT & SORT DROPDOWN --- */
+.main-content { flex-grow: 1; width: calc(100% - 290px); }
+.sort-cate-right { display: flex; justify-content: flex-end; margin-bottom: 20px; position: relative; z-index: 10; }
+
+.sort-trigger { background: #fff; padding: 10px 15px; border: 1px solid #ddd; border-radius: 4px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 15px; min-width: 200px; user-select: none; }
+.title-content { display: flex; align-items: center; gap: 8px; font-size: 14px; color: #555; }
+.current-label { font-weight: 700; color: #000; }
+.arrow-icon { transition: transform 0.3s; }
+.arrow-icon.rotate { transform: rotate(180deg); }
+.btn-filter-reset {
+  margin-top: 10px;
+  width: 100%;
+  padding: 10px;
+  background: #f0f0f0;
+  border: 1px solid #ccc;
+  cursor: pointer;
+  font-weight: bold;
+}
+.current-search {
+  margin: 15px 0;
+  padding: 10px;
+  background: #e8f4ff;
+  border-radius: 4px;
+  font-size: 14px;
+}
+.remove-search {
+  color: red;
+  cursor: pointer;
+  font-size: 12px;
+  display: block;
+  margin-top: 5px;
+}
+.sort-list { display: none; position: absolute; top: 100%; right: 0; background: #fff; width: 200px; border: 1px solid #ddd; border-radius: 4px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); padding: 5px 0; list-style: none; margin-top: 5px; }
+.sort-list.open { display: block; animation: fadeIn 0.2s; }
+.sort-list li a { display: block; padding: 10px 15px; color: #555; cursor: pointer; }
+.sort-list li a:hover { background-color: #f5f5f5; color: #000; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 992px) { .container { flex-direction: column; } .sidebar-filter { width: 100%; position: static; } .main-content { width: 100%; } }

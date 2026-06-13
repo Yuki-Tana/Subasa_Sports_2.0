@@ -1,0 +1,322 @@
+/* ========== FAB BUTTON ========== */
+.fab-wrapper {
+  position: fixed;
+  bottom: 100px;
+  right: 10px;
+  width: 80px;
+  height: 80px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.fab-main {
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  background: #28a745;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  font-size: 28px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  z-index: 2;
+  transition: transform 0.3s ease, background 0.3s;
+}
+
+.fab-main:hover {
+  background: #218838;
+  transform: rotate(90deg);
+}
+
+.fab-action {
+  position: absolute;
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  border: none;
+  background: #fff;
+  color: #333;
+  font-size: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+  cursor: pointer;
+  transform: translate(0,0);
+  transition: transform 0.5s ease, opacity 0.3s;
+  opacity: 0;
+}
+.fab-action.open {
+  opacity: 1;
+}
+.fab-action i {
+  color: #007bff;
+}
+
+/* ========== MODAL BACKDROP ========== */
+.modal-backdrop {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 998;
+}
+
+/* ========== MODAL BOX ========== */
+.modal {
+  position: fixed;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  background: #fff;
+  border-radius: 10px;
+  padding: 20px;
+  z-index: 999;
+  width: 420px;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translate(-50%, -45%); }
+  to   { opacity: 1; transform: translate(-50%, -50%); }
+}
+
+.modal h3 {
+  margin-top: 0;
+  margin-bottom: 12px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 8px;
+}
+
+.modal ul {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0;
+}
+
+.modal li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.modal li i {
+  margin-right: 8px;
+  color: #007bff;
+}
+
+/* ========== BUTTONS ========== */
+.modal button {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.3s ease;
+}
+
+/* nút thường (chỉnh sửa, đóng) */
+.modal button:not(.danger) {
+  background: #007bff;
+  color: #fff;
+}
+.modal button:not(.danger):hover {
+  background: #0056b3;
+}
+
+/* nút xóa */
+.modal button.danger {
+  background: #dc3545;
+  color: #fff;
+}
+.modal button.danger:hover {
+  background: #b02a37;
+}
+
+/* nút đóng cuối modal */
+.modal > button:last-child {
+  margin-top: 12px;
+  background: #6c757d;
+}
+.modal > button:last-child:hover {
+  background: #5a6268;
+}
+
+/* ================================
+   PREMIUM REVENUE REPORT STYLE
+================================ */
+
+/* Khung modal doanh thu */
+.modal.revenue-modal {
+  width: 480px;
+  padding: 25px;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.2);
+}
+
+/* Title */
+.modal.revenue-modal h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #222;
+  text-align: center;
+  padding-bottom: 10px;
+  border: none;
+}
+
+/* Filter section */
+.revenue-filter {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 15px;
+}
+
+.revenue-filter label {
+  flex: 1;
+  font-size: 13px;
+  color: #333;
+  font-weight: 400;
+}
+
+.revenue-filter input {
+  width: 80%;
+  padding: 8px 10px;
+  margin-top: 5px;
+  border: 1px solid #d3d3d3;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.revenue-filter input:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 0 3px rgba(0,123,255,0.15);
+  outline: none;
+}
+
+/* Nút lọc */
+.modal.revenue-modal .filter-btn {
+  width: 100%;
+  background: linear-gradient(90deg,#007bff, #0056b3);
+  color: #fff;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 15px;
+  margin-bottom: 12px;
+}
+
+/* Table */
+.revenue-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 10px;
+  overflow: hidden;
+  font-size: 14px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+}
+
+.revenue-table th {
+  background: #007bff;
+  color: #fff;
+  padding: 10px;
+  text-align: left;
+}
+
+.revenue-table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid #e6e6e6;
+}
+
+.revenue-table tr:nth-child(even) {
+  background: #f7faff;
+}
+
+.revenue-table tr:hover {
+  background: #e8f1ff;
+}
+
+/* Tổng doanh thu */
+.revenue-total {
+  background: #e4ffe6;
+  border-left: 5px solid #28a745;
+  padding: 12px 14px;
+  margin-top: 15px;
+  border-radius: 10px;
+  font-size: 17px;
+  font-weight: bold;
+  color: #155724;
+}
+
+/* Export buttons */
+.export-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.export-buttons button {
+  flex: 1;
+  padding: 10px 0;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.export-excel {
+  background: linear-gradient(90deg,#1d8f41, #157a35);
+}
+.export-excel:hover {
+  background: #0f5f26;
+}
+
+.export-pdf {
+  background: linear-gradient(90deg,#d9534f, #c9302c);
+}
+.export-pdf:hover {
+  background: #a51f1c;
+}
+
+.close-btn {
+  width: 100%;
+  background: #6c757d;
+  margin-top: 18px;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+.close-btn:hover {
+  background: #565e64;
+}
+
+.view-mode button {
+  padding: 6px 12px;
+  margin-right: 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  border: 1px solid #ccc;
+}
+
+.view-mode .active {
+  background: #007bff;
+  color: white;
+}
+#revenueChart {
+  width: 90% !important;  
+  height: 40% !important;  
+  max-width: 100%;
+}
